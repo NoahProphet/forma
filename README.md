@@ -20,6 +20,23 @@ Open [the local store](http://127.0.0.1:8011/). Run `manage.py createsuperuser` 
 
 The demo command keeps existing records and runs only with `DJANGO_DEBUG=1`. Use a fresh database for production. In admin, add categories, brands, products, finishes, variant SKU/price/stock, and variant-specific galleries. Staff can also publish projects, attach their featured products, publish journal articles and mark requests as handled. Keep published slugs stable so shared links continue to resolve.
 
+## PostgreSQL and order processing
+
+Set `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and
+`POSTGRES_PORT` for PostgreSQL, then run `python manage.py migrate`. SQLite
+remains available when `POSTGRES_DB` is unset. Changing the database connection
+does not transfer existing data. Back up the current database and migrate and
+verify its data before switching an existing deployment.
+
+Checkout creates a pending order and a showroom inquiry. The order stores
+product details, quantities, unit prices and the total in toman. Staff can review
+orders in the Persian Django admin. Pending orders leave stock available, so staff
+should confirm availability before requesting payment. After checking the bank
+statement, staff enter the actual amount in toman and a unique transaction
+reference. Verification records the staff user and timestamp and deducts stock
+in the same transaction. Staff can cancel an unpaid order from the orders list
+to let the customer submit a new one. Online payment requires a provider integration.
+
 ## Website sections
 
 Use the [FORMA website section map](SECTIONS.md) to refer to specific pages, sections and shared components during design reviews.
@@ -31,7 +48,7 @@ Use the [FORMA website section map](SECTIONS.md) to refer to specific pages, sec
 - Shop cards show model, finish and stock together with the price. Active filters can be removed individually on the results page and in the mobile drawer.
 - On [the Arc product](http://127.0.0.1:8011/product/arc/) finish links update its imagery, SKU, price, stock, and purchase or quote action together. Product, project and article routes render directly on the server with Persian titles and sharing metadata.
 - Cart writes use CSRF protection and server-side stock and quantity validation. Quantity changes update line totals, the basket total and the header count together. Both the cart and filters work with standard forms when JavaScript is disabled.
-- Checkout saves a purchase enquiry with a snapshot of the basket and retains the cart. Contact forms save consultation, price and visit requests in the admin queue. A tracking number confirms a saved request. Staff follow-up currently happens through admin and the showroom phone.
+- Checkout saves an order and purchase enquiry with a snapshot of the basket and retains the cart. Contact forms save consultation, price and visit requests in the admin queue. A tracking number confirms a saved request. Staff follow-up currently happens through admin and the showroom phone.
 
 ## Verification
 

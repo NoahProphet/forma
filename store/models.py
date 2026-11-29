@@ -199,3 +199,30 @@ class CartLine(models.Model):
             models.UniqueConstraint(fields=("basket", "variant"), name="unique_basket_variant"),
             models.CheckConstraint(condition=models.Q(quantity__gte=1, quantity__lte=99), name="cart_line_quantity_range"),
         ]
+
+
+class Order(models.Model):
+    inquiry = models.OneToOneField(Inquiry, on_delete=models.PROTECT, verbose_name="درخواست خرید")
+    basket_key = models.CharField(max_length=32)
+    items = models.JSONField("اقلام و قیمت ثبت‌شده")
+    total_toman = models.PositiveBigIntegerField("مبلغ سفارش (تومان)")
+    payment_reference = models.CharField("شناسه پرداخت", max_length=100, null=True, unique=True)
+    paid_toman = models.PositiveBigIntegerField("مبلغ پرداخت‌شده (تومان)", null=True)
+    cancelled_at = models.DateTimeField("زمان لغو", null=True)
+    paid_at = models.DateTimeField("زمان تأیید پرداخت", null=True)
+    verified_by = models.ForeignKey(
+        "auth.User", on_delete=models.SET_NULL, null=True, verbose_name="تأییدکننده پرداخت",
+    )
+
+    class Meta:
+        verbose_name = "سفارش"
+        verbose_name_plural = "سفارش‌ها"
+        constraints = [
+            models.UniqueConstraint(
+                fields=("basket_key",), condition=models.Q(paid_at__isnull=True, cancelled_at__isnull=True),
+                name="unique_unpaid_order_per_basket",
+            ),
+        ]
+
+    def __str__(self):
+        return f"سفارش {self.pk}"

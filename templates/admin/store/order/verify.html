@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>{{ order }} · مبلغ سفارش {{ order.total_toman }} تومان</p>
+<p>قبل از تأیید، وصول مبلغ را در صورت‌حساب بانکی بررسی کنید.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="تأیید پرداخت">
+</form>
+{% endblock %}

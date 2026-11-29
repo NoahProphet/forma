@@ -1,7 +1,8 @@
+from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from .models import Category, Finish, Inquiry, Product, Variant
+from .models import Category, Finish, Inquiry, Order, Product, Variant
 
 
 class ShowroomRequestTests(TestCase):
@@ -54,3 +55,38 @@ class ShowroomRequestTests(TestCase):
             self.assertEqual(self.client.post(url, data, **headers).status_code, 302)
         self.assertEqual(Inquiry.objects.get(kind="quote").variant, self.variant)
         self.assertEqual(Inquiry.objects.count(), 3)
+
+    def test_staff_payment_preserves_price_and_is_idempotent(self):
+        self.client.post(
+            reverse("cart-change", args=[self.variant.pk]),
+            {"operation": "add", "quantity": 1},
+            HTTP_X_CSRFTOKEN=self.csrf,
+        )
+        for _ in range(2):
+            self.client.post(
+                reverse("checkout"), {"name": "خریدار", "phone": "09110000000"},
+                HTTP_X_CSRFTOKEN=self.csrf,
+            )
+        order = Order.objects.get()
+        self.variant.price = 999
+        self.variant.save(update_fields=["price"])
+
+        url = reverse("admin:store_order_verify", args=[order.pk])
+        self.assertEqual(self.client.get(url).status_code, 302)
+        staff = get_user_model().objects.create_superuser(username="manager")
+        self.client.force_login(staff)
+        self.assertContains(self.client.get(url), "تأیید پرداخت سفارش")
+        csrf = self.client.cookies["csrftoken"].value
+        self.assertContains(self.client.post(
+            url, {"reference": "receipt-123", "amount": 999}, HTTP_X_CSRFTOKEN=csrf,
+        ), "مبلغ پرداخت با مبلغ ثبت‌شده سفارش برابر نیست.")
+        for _ in range(2):
+            self.assertRedirects(self.client.post(
+                url, {"reference": "receipt-123", "amount": 150}, HTTP_X_CSRFTOKEN=csrf,
+            ), reverse("admin:store_order_change", args=[order.pk]))
+        order.refresh_from_db()
+        self.variant.refresh_from_db()
+        self.assertEqual(order.items[0]["unit_price_toman"], 150)
+        self.assertEqual(order.paid_toman, 150)
+        self.assertEqual(order.verified_by, staff)
+        self.assertEqual(self.variant.stock, 1)

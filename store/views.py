@@ -18,11 +18,12 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 from django.views.decorators.vary import vary_on_headers
 
-from .cart import BasketError, basket_key, basket_snapshot, basket_summary, change_basket
+from .cart import BasketError, basket_key, basket_summary, change_basket
 from .catalog import products, project_cards, projects, with_cards
 from .kitchen import kitchen_scene
 from .forms import InquiryForm, QuantityForm, normalize_number
 from .models import Article, Brand, Category, Finish, Inquiry, Variant
+from .orders import create_order
 
 ORDERINGS = {
     "featured": ("منتخب فرما", ("-featured", "pk")),
@@ -384,11 +385,12 @@ def checkout(request):
             messages.error(request, "پیش از ثبت درخواست، تعداد یا موجودی کالاهای سبد را بررسی کنید.")
             return redirect("cart")
         if form.is_valid():
-            inquiry = form.save(commit=False)
-            inquiry.kind = Inquiry.Kind.BASKET
-            inquiry.basket = basket_snapshot(summary["rows"])
-            inquiry.save()
-            messages.success(request, f"درخواست خرید با شماره پیگیری {inquiry.pk} ثبت شد. وضعیت خرید را با شوروم هماهنگ کنید.")
+            try:
+                order = create_order(request, form.save(commit=False))
+            except BasketError as exc:
+                messages.error(request, str(exc))
+            else:
+                messages.success(request, f"سفارش {order.pk} ثبت شد. پرداخت را با شوروم هماهنگ کنید.")
             return redirect("checkout")
     return page(request, "checkout.html", "هماهنگی خرید", "مرور سبد و ثبت درخواست خرید برای پیگیری شوروم فرما.",
                 form=form, private_page=True, **summary)
