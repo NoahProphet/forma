@@ -50,7 +50,8 @@ def check(browser, base):
     expect(page.locator("#cart-count")).to_contain_text("۲")
     page.locator(".order-summary .button").click()
     assert urlsplit(page.url).path == "/checkout/"
-    expect(page.locator("#request")).to_contain_text("پرداخت آنلاین در دسترس نیست")
+    expect(page.get_by_role("button", name="ثبت سفارش", exact=True)).to_be_enabled()
+    expect(page.locator("#request")).to_contain_text("برای هماهنگی پرداخت با شوروم تماس بگیرید")
     page.set_viewport_size({"width": 320, "height": 800})
     page.goto(base + "/shop/?q=forma-no-results")
     expect(page.locator(".empty-state")).to_be_visible()
