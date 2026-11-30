@@ -1,3 +1,5 @@
+import os
+import runpy
 from copy import deepcopy
 from itertools import product
 from pathlib import Path
@@ -9,6 +11,19 @@ from django.urls import reverse
 
 from .kitchen import _recipe, kitchen_scene
 from .models import Category, Finish, Product, Variant
+
+
+class KitchenDeploymentTests(TestCase):
+    def test_production_home_includes_the_bundled_kitchen_by_default(self):
+        with patch.dict(os.environ, {"DJANGO_DEBUG": "0", "DJANGO_SECRET_KEY": "test-only"}):
+            os.environ.pop("FORMA_KITCHEN_MODE", None)
+            config = runpy.run_path(str(settings.BASE_DIR / "forma" / "settings.py"))
+        with self.settings(DEBUG=config["DEBUG"], KITCHEN_MODE=config["KITCHEN_MODE"]):
+            response = self.client.get(reverse("home"), secure=True)
+            self.assertContains(response, 'id="home-03"')
+            self.assertContains(response, "نسخه نمایشی با محصولات فرضی")
+            self.assertContains(response, 'data-camera="B"')
+            self.assertContains(response, f'href="{reverse("shop")}"')
 
 
 @override_settings(KITCHEN_MODE="demo")

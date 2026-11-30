@@ -5,7 +5,7 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
-KITCHEN_MODE = os.getenv("FORMA_KITCHEN_MODE", "demo" if DEBUG else "off")
+KITCHEN_MODE = os.getenv("FORMA_KITCHEN_MODE", "demo")
 KITCHEN_SCENE = os.getenv("FORMA_KITCHEN_SCENE", "rasht-garden-v1")
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 if not SECRET_KEY:

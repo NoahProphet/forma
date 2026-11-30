@@ -36,9 +36,9 @@ python proof/kitchen/package_catalog.py $frames
 
 The packager requires Pillow. Use a fresh frames directory when camera geometry, lights, materials or fixture placements change. For an interrupted render of the **same scene revision**, pass `--resume` to reuse completed frames.
 
-- **Demo.** `FORMA_KITCHEN_MODE=demo` reads the fictional names, stock and finishes from the scene definition. Product links open Persian read-only previews. The default development mode is demo.
+- **Demo.** `FORMA_KITCHEN_MODE=demo` reads the fictional names, stock and finishes from the scene definition. Product links open Persian read-only previews. This is the default in development and production.
 - **Catalog.** Add the verified Django variant SKU as `sku` on the matching variant in `catalog.json`, then run the packager. With `FORMA_KITCHEN_MODE=catalog`, Django supplies the active product name, finish, stock and detail URL. Zero stock remains selectable. Unbound variants stay out of the picker. Real product geometry and finish renders must match the bound SKU.
-- **Environments.** `FORMA_KITCHEN_SCENE` selects a registry record under `store/kitchens/` and its matching folder under `static/kitchens/`. Each record owns its cameras, hotspot bounds, equipment groups, models and valid finishes. Introduce a new environment with its own calibrated renders. The production default is `FORMA_KITCHEN_MODE=off`, which uses the existing featured-product section.
+- **Environments.** `FORMA_KITCHEN_SCENE` selects a registry record under `store/kitchens/` and its matching folder under `static/kitchens/`. Each record owns its cameras, hotspot bounds, equipment groups, models and valid finishes. Introduce a new environment with its own calibrated renders. Set `FORMA_KITCHEN_MODE=off` to show the featured-product section instead.
 
 ## Asset credits
 

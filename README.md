@@ -39,11 +39,15 @@ to let the customer submit a new one. Online payment requires a provider integra
 
 ## Website sections
 
+The [shop](https://formaland.ir/shop/) uses published products from the deployment database. The [interactive kitchen](https://formaland.ir/#home-03) uses the demo models and both camera views bundled in this branch. Its fictional products are labeled in Persian and link to read-only previews. The demo runs with `DJANGO_DEBUG=0` and does not require seeding the shop.
+
+When deploying the update, run `python manage.py collectstatic --noinput` and restart the Django application. If the host already sets `FORMA_KITCHEN_MODE=off`, change it to `demo` to show the kitchen. Use `catalog` once verified product SKUs are mapped to the scene.
+
 Use the [FORMA website section map](SECTIONS.md) to refer to specific pages, sections and shared components during design reviews.
 
 ## Browsing and checkout
 
-- The homepage opens with a full-bleed showroom photograph and a Persian catalog link. The category gallery leads to the shop. HOME-03 shows the interactive kitchen when an environment is enabled, followed by project stories.
+- The homepage opens with a full-bleed showroom photograph and a Persian catalog link. The category gallery leads to the shop. HOME-03 shows the interactive kitchen by default, followed by project stories.
 - The shop supports search, category, brand, finish, availability, a toman price range, sorting, pagination and a comparison list for up to three products. For a shareable local example, open [kitchen products with a matte-black KWC finish](http://127.0.0.1:8011/shop/?category=kitchen&brand=kwc&finish=black&stock=yes).
 - Shop cards show model, finish and stock together with the price. Active filters can be removed individually on the results page and in the mobile drawer.
 - On [the Arc product](http://127.0.0.1:8011/product/arc/) finish links update its imagery, SKU, price, stock, and purchase or quote action together. Product, project and article routes render directly on the server with Persian titles and sharing metadata.
