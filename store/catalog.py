@@ -6,6 +6,8 @@ from .models import Product, Project, Variant
 
 def products():
     items = Product.objects.filter(active=True).select_related("category", "brand")
+    if settings.DEMO_SHOP:
+        return items.filter(is_demo=True)
     return items if settings.DEBUG else items.filter(is_demo=False)
 
 

@@ -9,12 +9,12 @@ from store.models import Article, Brand, Category, Finish, Product, Project, Pro
 
 
 class Command(BaseCommand):
-    help = "Load the local FORMA prototype catalog and sample project imagery."
+    help = "Load the FORMA sample catalog. Hosted demo mode loads only the shop."
 
     @transaction.atomic
     def handle(self, *args, **options):
-        if not settings.DEBUG:
-            raise CommandError("Demo data can only be loaded with DJANGO_DEBUG=1.")
+        if not (settings.DEBUG or settings.DEMO_SHOP):
+            raise CommandError("Set FORMA_DEMO_SHOP=1 on the demo host before loading the shop.")
 
         source = settings.BASE_DIR / "static" / "media"
         destination = settings.MEDIA_ROOT / "demo"
@@ -48,7 +48,11 @@ class Command(BaseCommand):
             ("ivory", "شیری مات", "#e9dfcc"), ("glass", "شیشه مشکی", "#2d2b2d"),
             ("stone", "سنگ کرم", "#ceb995"), ("wood", "گردویی", "#725137"),
         ]:
-            finishes[slug], _ = Finish.objects.get_or_create(slug=slug, defaults={"name": name, "color": color})
+            finish, _ = Finish.objects.get_or_create(slug=slug, defaults={"name": name, "color": color})
+            # Existing deployments can use the same slug for a different swatch.
+            if settings.DEMO_SHOP and (finish.name, finish.color) != (name, color):
+                finish, _ = Finish.objects.get_or_create(slug=f"demo-{slug}", defaults={"name": name, "color": color})
+            finishes[slug] = finish
 
         items = {}
         for slug, name, model, brand, category, image, material, size, finish, price, stock, featured in [
@@ -66,6 +70,8 @@ class Command(BaseCommand):
                 "image": media(image), "material": material, "size": size, "featured": featured, "is_demo": True,
             })
             if not product.is_demo:
+                if settings.DEMO_SHOP:
+                    raise CommandError(f"Existing product uses the demo slug {slug}. No catalog changes saved.")
                 continue
             items[slug] = product
             Variant.objects.get_or_create(product=product, finish=finishes[finish], defaults={
@@ -82,6 +88,10 @@ class Command(BaseCommand):
                     "sku": f"ARC-01-{suffix}", "image": media(f"faucet-{finish}"),
                     "price": price, "stock": stock, "order": order,
                 })
+
+        if settings.DEMO_SHOP:
+            self.stdout.write(self.style.SUCCESS("FORMA demo shop is ready."))
+            return
 
         for slug, title, summary, body, cover, photos, related in [
             ("walnut-and-stone", "آشپزخانه با سنگ و گردو", "ترکیب چوب گردویی، جزیره سنگی و فلز شامپاینی در آشپزخانه.",

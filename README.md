@@ -20,6 +20,20 @@ Open [the local store](http://127.0.0.1:8011/). Run `manage.py createsuperuser` 
 
 The demo command keeps existing records and runs only with `DJANGO_DEBUG=1`. Use a fresh database for production. In admin, add categories, brands, products, finishes, variant SKU/price/stock, and variant-specific galleries. Staff can also publish projects, attach their featured products, publish journal articles and mark requests as handled. Keep published slugs stable so shared links continue to resolve.
 
+## Hyperforma demo shop
+
+The deployed shop reads the server database. To reproduce the local eight-product catalog on the demo host, set `FORMA_DEMO_SHOP=1` for both the Django service and the management command. Keep `DJANGO_DEBUG=0`. In the deployed checkout, run these commands with the service's database and persistent media directory configured.
+
+```sh
+python manage.py migrate --noinput
+python manage.py seed_demo
+python manage.py collectstatic --noinput
+```
+
+Restart Django with the new setting. Check [the shop](https://hyperforma.ir/shop/) for the price slider, ARC 01 and the sample price notice. The host must serve `DJANGO_MEDIA_ROOT/demo/` under `/media/demo/`. The demo uses illustrative prices and inventory. Checkout submissions create order records on this host.
+
+This mode seeds only the shop, keeps existing records and displays active demo products exclusively. Repeating the command preserves staff edits. Existing sample product links redirect to their demo equivalents. Set `FORMA_DEMO_SHOP=0` and restart to display the regular published catalog again.
+
 ## PostgreSQL and order processing
 
 Set `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` and

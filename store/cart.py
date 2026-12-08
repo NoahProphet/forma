@@ -1,9 +1,9 @@
 from uuid import uuid4
 
-from django.conf import settings
 from django.db import transaction
 from django.db.models import Sum
 
+from .catalog import products
 from .models import CartLine, Variant
 
 
@@ -21,9 +21,7 @@ def basket_key(request):
 
 def basket_lines(request):
     items = CartLine.objects.filter(basket=request.session.get("basket_key", ""))
-    items = items.filter(variant__product__active=True)
-    if not settings.DEBUG:
-        items = items.filter(variant__product__is_demo=False)
+    items = items.filter(variant__product__in=products())
     return items.select_related("variant__product", "variant__finish").order_by("pk")
 
 

@@ -138,7 +138,13 @@ def home(request):
 
 
 def filter_value(request, field):
-    return request.GET.get(field, "").strip()[:120]
+    value = request.GET.get(field, "").strip()[:120]
+    # Accept links from the local shop when the host already owns the finish slug.
+    if settings.DEMO_SHOP and field == "finish" and value and not value.startswith("demo-"):
+        alias = f"demo-{value}"
+        if Finish.objects.filter(slug=alias, variant__product__is_demo=True).exists():
+            return alias
+    return value
 
 
 def price_filter(request, field):
@@ -280,6 +286,12 @@ def shop(request):
 
 @vary_on_headers("HX-Request")
 def product(request, slug):
+    if settings.DEMO_SHOP and slug.startswith("sample-"):
+        # Preserve links circulated from the first hosted sample catalog.
+        original = slug.removeprefix("sample-")
+        target = products().filter(slug="forma-bowl" if original == "bowl" else original).first()
+        if target:
+            return redirect(reverse("product", args=[target.slug], query=request.GET))
     item = get_object_or_404(products(), slug=slug)
     variants = list(item.variants.select_related("finish").prefetch_related("gallery"))
     finish = filter_value(request, "finish")
@@ -398,7 +410,9 @@ def checkout(request):
 
 def brands(request):
     entries = Brand.objects.all()
-    if not settings.DEBUG:
+    if settings.DEMO_SHOP:
+        entries = entries.filter(product__in=products()).distinct()
+    elif not settings.DEBUG:
         entries = entries.filter(is_demo=False)
     return page(request, "brands.html", "برندها", "برندهای تجهیزات آشپزخانه و حمام در فروشگاه فرما.", brands=entries)
 
