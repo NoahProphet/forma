@@ -61,12 +61,13 @@
 </section>
 {% endif %}
 
-<section class="wrap home-section" aria-labelledby="home-about-heading">
+<section class="wrap home-section home-about" aria-labelledby="home-about-heading">
   <div class="prose editorial-body">
     <h2 id="home-about-heading">فرما فراتر از یک فرم</h2>
     <p>جایی که زیبایی و عملکرد، در کنار هم معنا پیدا می‌کنند.</p>
     <a class="text-link" href="{% url 'about' %}">درباره فرما {% include "partials/icon.html" with name="arrow" %}</a>
   </div>
+  <img class="home-about-logo" src="{% static 'media/forma-logo-dark.webp' %}" alt="FORMA Kitchen &amp; Bath Solutions" width="760" height="560" loading="lazy" decoding="async">
 </section>
 
 <section class="visit-band" aria-labelledby="visit-heading">
