@@ -386,7 +386,7 @@ summary::-webkit-details-marker { display: none; }
   display: grid; grid-template-columns: 1.1fr 1fr .9fr 1.35fr; gap: 1.9rem;
   padding-block: clamp(34px, 5vw, 60px);
 }
-.footer-logo { width: 116px; height: auto; margin-block-end: .85rem; opacity: .9; filter: brightness(0) invert(1); }
+.footer-logo { width: 172px; height: auto; margin-block-end: .85rem; }
 .footer-grid h2 { font-size: 1rem; margin-block-end: .55rem; }
 .footer-grid p, .footer-grid address { color: #d7c9b7; font-size: var(--text-meta); }
 .footer-grid a { display: flex; align-items: center; gap: .55rem; min-block-size: 44px; font-size: var(--text-meta); }
