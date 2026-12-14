@@ -3,7 +3,7 @@ from django.utils.functional import SimpleLazyObject
 
 from .cart import basket_count, basket_summary
 
-ADDRESS = "رشت، بلوار ضیابری، فاز ۲، ساختمان خورشید، هایپر ساختمانی فرما"
+ADDRESS = "گیلان، رشت، بلوار ضیابری، فاز ۲، ساختمان خورشید، هایپر ساختمانی فرما"
 PHONE = "01333516775"
 MOBILE = "09112881592"
 

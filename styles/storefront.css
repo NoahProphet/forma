@@ -378,7 +378,6 @@ summary::-webkit-details-marker { display: none; }
 .visit-inner h2 { margin-block-end: .75rem; }
 .visit-inner address { color: #eadac2; }
 .visit-inner .text-link { color: #eadac2; }
-.visit-social { margin-inline-start: .9rem; }
 .contact-split address { display: flex; align-items: baseline; gap: .65rem; }
 .contact-split address .icon { align-self: flex-start; margin-block-start: .15rem; }
 
@@ -614,6 +613,8 @@ textarea { min-block-size: 7rem; resize: vertical; }
 .prose { line-height: 1.95; }
 .prose h2 { margin-block-end: .85rem; }
 .prose .button { margin-block-start: 1.2rem; }
+.about-copy p + p { margin-block-start: .75rem; }
+.about-callout { padding: .7rem 1rem; background: var(--stone); font-weight: 650; }
 .journal-grid, .brand-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.95rem, 2.5vw, 2rem); }
 .journal-card .media-frame { aspect-ratio: 1.55; }
 .journal-card h2 a { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding-block: .75rem; font-size: 1.1rem; border-block-end: 1px solid var(--line); }

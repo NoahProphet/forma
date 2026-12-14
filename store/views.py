@@ -443,7 +443,10 @@ def article(request, slug):
 
 
 def about(request):
-    return page(request, "about.html", "درباره فرما", "با شوروم فرما و مجموعه تجهیزات آشپزخانه، حمام و ساختمان در رشت آشنا شوید.")
+    return page(
+        request, "about.html", "درباره فرما",
+        "با فرما، شوروم تجهیزات آشپزخانه و سرویس بهداشتی در رشت، و نگاه آن به متریال‌های دکوراتیو، طراحی داخلی و معماری آشنا شوید.",
+    )
 
 
 @require_http_methods(["GET", "POST"])
