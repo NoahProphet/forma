@@ -20,7 +20,7 @@ Use the reference code or the full name when requesting an edit. For example, �
 
 | Code | Section name | How to recognize it |
 | --- | --- | --- |
-| HOME-01 | Showroom Hero | Kitchen photograph, «تجهیزات آشپزخانه و حمام» headline and «مشاهده محصولات» button |
+| HOME-01 | Showroom Hero | Kitchen photograph, «تجهیزات آشپزخانه و سرویس بهداشتی» headline and «مشاهده محصولات» button |
 | HOME-02 | Product Category Gallery | «دسته‌بندی محصولات» with expanding photo tiles on desktop, category tabs on touch screens, and links to the catalog |
 | HOME-03 | Interactive Kitchen Showroom | Two kitchen views with selectable faucets, sinks, cooktops and hoods, finishes, zoom and reset. The featured product appears when the kitchen is disabled. |
 | HOME-04 | Projects and Installations Preview | «پروژه‌ها و چیدمان‌ها» and the featured project photos |

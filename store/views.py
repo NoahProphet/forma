@@ -128,8 +128,8 @@ def home(request):
     items = products()
     categories = list(Category.objects.annotate(has_products=Exists(items.filter(category_id=OuterRef("pk")))))
     return page(
-        request, "home.html", "تجهیزات آشپزخانه، حمام و ساختمان در رشت",
-        "فروشگاه و شوروم فرما در رشت. محصولات آشپزخانه، حمام و ساختمان را ببینید، مقایسه کنید و برای بازدید یا استعلام هماهنگ کنید.",
+        request, "home.html", "تجهیزات آشپزخانه و سرویس بهداشتی در رشت",
+        "فروشگاه و شوروم فرما در رشت. محصولات آشپزخانه، سرویس بهداشتی و ساختمان را ببینید، مقایسه کنید و برای بازدید یا استعلام هماهنگ کنید.",
         home_categories=home_category_tiles(items, categories), kitchen=kitchen_scene(),
         building_consult=any(category.slug == "building" and not category.has_products for category in categories),
         featured=with_cards(items.filter(featured=True).order_by("pk")).first(),
@@ -276,7 +276,7 @@ def shop(request):
         "previous_url": query_url(path, filters, page=selected_page.previous_page_number()) if selected_page.has_previous() else "",
         "next_url": query_url(path, filters, page=selected_page.next_page_number()) if selected_page.has_next() else "",
     }
-    description = f"مشاهده و مقایسه محصولات {category.name if category else 'آشپزخانه، حمام و ساختمان'} در فروشگاه فرما، رشت."
+    description = f"مشاهده و مقایسه محصولات {category.name if category else 'آشپزخانه، سرویس بهداشتی و ساختمان'} در فروشگاه فرما، رشت."
     if hx(request):
         response = render(request, "partials/catalog.html", context | {"partial": True})
         response["HX-Push-Url"] = request.get_full_path()
@@ -414,7 +414,7 @@ def brands(request):
         entries = entries.filter(product__in=products()).distinct()
     elif not settings.DEBUG:
         entries = entries.filter(is_demo=False)
-    return page(request, "brands.html", "برندها", "برندهای تجهیزات آشپزخانه و حمام در فروشگاه فرما.", brands=entries)
+    return page(request, "brands.html", "برندها", "برندهای تجهیزات آشپزخانه و سرویس بهداشتی در فروشگاه فرما.", brands=entries)
 
 
 def project_index(request):
@@ -434,7 +434,7 @@ def articles():
 
 
 def journal(request):
-    return page(request, "journal.html", "مجله فرما", "راهنمای انتخاب، نصب و نگهداری تجهیزات آشپزخانه و حمام.", articles=articles())
+    return page(request, "journal.html", "مجله فرما", "راهنمای انتخاب، نصب و نگهداری تجهیزات آشپزخانه و سرویس بهداشتی.", articles=articles())
 
 
 def article(request, slug):
