@@ -24,9 +24,9 @@ sudo -u forma bash -e -c '
 
 healthy() {
     for attempt in {1..15}; do
-        if curl -fsS --max-time 5 --unix-socket /run/forma/web.sock \
+        if curl -s --max-time 5 --unix-socket /run/forma/web.sock \
             -H 'Host: hyperforma.ir' -H 'X-Forwarded-Proto: https' \
-            -o /dev/null http://localhost/; then
+            -o /dev/null -w '%{http_code}' http://localhost/ | grep -qx 200; then
             return 0
         fi
         sleep 2
@@ -41,6 +41,9 @@ if ! mv "$stage" app; then
     exit 1
 fi
 if systemctl restart forma.service && healthy; then
+    if [[ -f app/REVISION ]]; then
+        sudo -u forma grep -Ex '[0-9a-f]{40}' app/REVISION
+    fi
     rm -rf -- "$previous"
 else
     mv app "$stage"
