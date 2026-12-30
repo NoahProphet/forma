@@ -32,6 +32,12 @@ ORDERINGS = {
     "price-desc": ("بیشترین قیمت", (F("listing_price").desc(nulls_last=True), "pk")),
 }
 
+HOME_CATEGORY_PHOTOS = {
+    ("kitchen", "سینک"): "media/home-categories/sink.jpg",
+    ("kitchen", "اجاق"): "media/home-categories/cooktop.jpg",
+    ("bath", "شیر"): "media/home-categories/bath-faucet.jpg",
+}
+
 SHOWROOM_SHORTCUTS = (
     ("kitchen", "سینک", "سینک", "جنس، ابعاد و مدل‌های سینک آشپزخانه را بررسی کنید."),
     ("kitchen", "شیرآلات آشپزخانه", "شیر", "مدل‌ها و پرداخت‌های شیر آشپزخانه را ببینید."),
@@ -98,14 +104,21 @@ def home_category_tiles(items, categories):
         matches = items.filter(category=category)
         if term:
             matches = search_products(matches, term)
-        # A vanity photograph gives the bath overview a wider context than the tap tile.
-        photos = matches if term else search_products(matches, "کابینت")
-        representative = photos.exclude(image="").order_by("-featured", "pk").first()
-        if not representative and term and not matches.exists():
-            continue
+        cover = HOME_CATEGORY_PHOTOS.get((slug, term))
+        if cover:
+            if not matches.exists():
+                continue
+            image = {"url": static(cover)}
+        else:
+            # A vanity photograph gives the bath overview a wider context than the tap tile.
+            photos = matches if term else search_products(matches, "کابینت")
+            representative = photos.exclude(image="").order_by("-featured", "pk").first()
+            if not representative and term and not matches.exists():
+                continue
+            image = representative.image if representative else category.image
         tiles.append({
             "label": label, "description": description,
-            "image": representative.image if representative else category.image,
+            "image": image,
             "url": query_url(shop_url, {"category": slug, "q": term}),
         })
         shown.add(slug)
