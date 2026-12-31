@@ -26,6 +26,12 @@
         "depth": 0.455,
         "front": "reed"
       }
+    ],
+    "finishes": [
+      "walnut",
+      "black",
+      "cream",
+      "sage"
     ]
   },
   "shower": {
@@ -34,7 +40,18 @@
       {
         "id": "federico",
         "base": 0,
-        "shape": "square"
+        "shape": "square",
+        "storefront": "https://hyperforma.ir/product/shoder-64856db07b/",
+        "variants": {
+          "chrome": "chrome",
+          "ivory": "shoder-ivory",
+          "black": "shoder-black"
+        },
+        "photos": {
+          "chrome": "https://hyperforma.ir/media/variants/main_LUgo333.webp",
+          "ivory": "https://hyperforma.ir/media/variants/gallery-01_v5b53pJ.webp",
+          "black": "https://hyperforma.ir/media/variants/gallery-02_JT9Hdlt.webp"
+        }
       },
       {
         "id": "universe",
@@ -50,6 +67,12 @@
         "shape": "disc",
         "metal": "black"
       }
+    ],
+    "finishes": [
+      "chrome",
+      "black",
+      "gold",
+      "copper"
     ]
   },
   "plate": {
@@ -58,12 +81,34 @@
       {
         "id": "fiora",
         "base": 0,
-        "metal": "chrome"
+        "metal": "chrome",
+        "storefront": "https://hyperforma.ir/product/shoder-491c0e8553/",
+        "variants": {
+          "chrome": "chrome",
+          "satin": "matte-chrome",
+          "black": "shoder-black"
+        },
+        "photos": {
+          "chrome": "https://hyperforma.ir/media/variants/main.webp",
+          "satin": "https://hyperforma.ir/media/variants/gallery-01.webp",
+          "black": "https://hyperforma.ir/media/variants/gallery-02.webp"
+        }
       },
       {
         "id": "fiora-black",
         "base": 1,
-        "metal": "black"
+        "metal": "black",
+        "storefront": "https://hyperforma.ir/product/shoder-491c0e8553/",
+        "variants": {
+          "chrome": "chrome",
+          "satin": "matte-chrome",
+          "black": "shoder-black"
+        },
+        "photos": {
+          "chrome": "https://hyperforma.ir/media/variants/main.webp",
+          "satin": "https://hyperforma.ir/media/variants/gallery-01.webp",
+          "black": "https://hyperforma.ir/media/variants/gallery-02.webp"
+        }
       },
       {
         "id": "duo",
@@ -74,6 +119,12 @@
         "shape": "circle",
         "metal": "champagne"
       }
+    ],
+    "finishes": [
+      "chrome",
+      "black",
+      "gold",
+      "copper"
     ]
   },
   "tap": {
@@ -85,7 +136,18 @@
         "label": "مودیکا",
         "description": "شیر روشویی ثابت شودر مدل مودیکا به کارتریج سرامیکی مجهز است. پرلاتور این مدل جریان آب را کاهش می‌دهد.",
         "id": "modica",
-        "shape": "modica"
+        "shape": "modica",
+        "storefront": "https://hyperforma.ir/product/shoder-eed0d58fc0/",
+        "variants": {
+          "chrome": "chrome",
+          "satin": "matte-chrome",
+          "matteGold": "shoder-matte-gold"
+        },
+        "photos": {
+          "chrome": "https://hyperforma.ir/media/variants/main_daCFlfp.webp",
+          "satin": "https://hyperforma.ir/media/variants/gallery-01_VFjvnk5.webp",
+          "matteGold": "https://hyperforma.ir/media/variants/gallery-02_1vAq4oX.webp"
+        }
       },
       {
         "slug": "shoder-9cc28fff9f",
@@ -93,7 +155,16 @@
         "label": "اولا",
         "description": "شیر روشویی ثابت شودر مدل اولا به کارتریج سرامیکی ۳۵ میلی‌متری مجهز است.",
         "id": "ola",
-        "shape": "ola"
+        "shape": "ola",
+        "storefront": "https://hyperforma.ir/product/shoder-9cc28fff9f/",
+        "variants": {
+          "chrome": "chrome",
+          "satin": "matte-chrome"
+        },
+        "photos": {
+          "chrome": "https://hyperforma.ir/media/variants/main_1aF7xg3.webp",
+          "satin": "https://hyperforma.ir/media/variants/gallery-01_uoz7u1r.webp"
+        }
       },
       {
         "id": "arch",
@@ -104,6 +175,12 @@
         "shape": "arch",
         "metal": "champagne"
       }
+    ],
+    "finishes": [
+      "chrome",
+      "black",
+      "gold",
+      "copper"
     ]
   },
   "mirror": {
@@ -133,6 +210,12 @@
         "preview": true,
         "shape": "capsule"
       }
+    ],
+    "finishes": [
+      "chrome",
+      "black",
+      "gold",
+      "copper"
     ]
   },
   "toilet": {
@@ -153,6 +236,157 @@
         "description": "توالت دیواری با فرم چهارگوش و گوشه‌های گرد.",
         "preview": true,
         "shape": "soft"
+      }
+    ],
+    "finishes": [
+      "white",
+      "black",
+      "cream"
+    ]
+  },
+  "hob": {
+    "name": "اجاق",
+    "kitchen": "hob",
+    "models": [
+      {
+        "id": "gi24",
+        "base": 0,
+        "storefront": "https://hyperforma.ir/product/akhavan-gi24-9f9f6c61b7/",
+        "photos": {
+          "base": "https://hyperforma.ir/media/products/main_uXZnOQc.webp"
+        }
+      },
+      {
+        "id": "v5",
+        "base": 1,
+        "storefront": "https://hyperforma.ir/product/akhavan-v5-646c4899a9/",
+        "photos": {
+          "base": "https://hyperforma.ir/media/products/main_yj3AHqF.webp"
+        }
+      }
+    ],
+    "finishes": [
+      "black",
+      "chrome",
+      "cream"
+    ]
+  },
+  "oven": {
+    "name": "فر",
+    "kitchen": "oven",
+    "models": [
+      {
+        "id": "f20",
+        "base": 0,
+        "storefront": "https://hyperforma.ir/product/akhavan-f20-c8765a5e7e/",
+        "photos": {
+          "base": "https://hyperforma.ir/media/products/main_bnj5CaM.webp"
+        }
+      },
+      {
+        "id": "df675",
+        "base": 1,
+        "storefront": "https://hyperforma.ir/product/datees-df-675-606eda26d2/",
+        "photos": {
+          "base": "https://hyperforma.ir/media/products/main_3x8l5vs.webp"
+        }
+      }
+    ],
+    "finishes": [
+      "black",
+      "chrome",
+      "cream"
+    ]
+  },
+  "sink": {
+    "name": "سینک",
+    "kitchen": "sink",
+    "models": [
+      {
+        "id": "can4070",
+        "base": 0,
+        "storefront": "https://hyperforma.ir/product/can-a4070-tap-r10-80dcbc3762/",
+        "photos": {
+          "base": "https://hyperforma.ir/media/products/main_LmSL1cu.webp"
+        }
+      },
+      {
+        "id": "double",
+        "preview": true,
+        "name": "سینک دولگنه",
+        "label": "دولگنه",
+        "description": "دو لگن مجزا با نصب زیر صفحه."
+      }
+    ],
+    "finishes": [
+      "chrome",
+      "black",
+      "gold",
+      "copper"
+    ]
+  },
+  "mixer": {
+    "name": "شیر ظرفشویی",
+    "kitchen": "tap",
+    "models": [
+      {
+        "id": "modica-k",
+        "base": 0,
+        "storefront": "https://hyperforma.ir/product/shoder-1e92441298/",
+        "variants": {
+          "chrome": "chrome",
+          "satin": "matte-chrome",
+          "matteGold": "shoder-matte-gold"
+        },
+        "photos": {
+          "chrome": "https://hyperforma.ir/media/variants/main_dxMLVcm.webp",
+          "satin": "https://hyperforma.ir/media/variants/gallery-01_6Qn0Uv6.webp",
+          "matteGold": "https://hyperforma.ir/media/variants/gallery-02_l9W9Zo4.webp"
+        }
+      },
+      {
+        "id": "ola-k",
+        "base": 1,
+        "storefront": "https://hyperforma.ir/product/shoder-8d59eb14eb/",
+        "variants": {
+          "chrome": "chrome",
+          "satin": "matte-chrome"
+        },
+        "photos": {
+          "chrome": "https://hyperforma.ir/media/variants/main_0YVHU1B.webp",
+          "satin": "https://hyperforma.ir/media/variants/gallery-01_c20hLGh.webp"
+        }
+      }
+    ],
+    "finishes": [
+      "chrome",
+      "black",
+      "gold",
+      "copper"
+    ]
+  },
+  "cabinet": {
+    "name": "کابینت",
+    "finishes": [
+      "walnut",
+      "cream",
+      "sage",
+      "black"
+    ],
+    "models": [
+      {
+        "id": "flat",
+        "preview": true,
+        "name": "کابینت یکدست",
+        "label": "ساده",
+        "description": "پیش‌نمایش کابینت با دستگیره مخفی."
+      },
+      {
+        "id": "shaker",
+        "preview": true,
+        "name": "کابینت قاب‌دار",
+        "label": "قاب‌دار",
+        "description": "پیش‌نمایش کابینت با دستگیره مخفی."
       }
     ]
   }

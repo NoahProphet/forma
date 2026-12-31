@@ -52,7 +52,7 @@
       <noscript><p>برای تغییر چیدمان، جاوااسکریپت را فعال کنید.</p>{% for slot in kitchen.slots.values %}{% for model in slot.models %}<a class="text-link" href="{{ model.variants.0.url }}">{{ model.name }}</a> {% endfor %}{% endfor %}</noscript>
     </aside>
   </div>
-  {% if kitchen.rooms %}<p class="k-caption">برای تغییر زاویه، تصویر را به طرفین بکشید. برای بررسی مدل‌ها روی نقاط بزنید. تصویرسازی‌ها تقریبی‌اند و مقیاس نصب را نشان نمی‌دهند.</p>{% endif %}
+  {% if kitchen.rooms %}<p class="k-caption">برای تغییر زاویه، تصویر را به طرفین بکشید. برای تغییر محصول از زبانه‌ها استفاده کنید. تصویرسازی‌ها تقریبی‌اند و مقیاس نصب را نشان نمی‌دهند.</p>{% endif %}
   <p class="k-status" role="status" aria-live="polite"></p>
   <button class="text-link k-retry" type="button" hidden>تلاش دوباره</button>
   {{ kitchen|json_script:"kitchen-data" }}

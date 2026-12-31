@@ -59,7 +59,7 @@ class KitchenDeploymentTests(TestCase):
                 else:
                     self.assertTrue(model["slug"])
                 if "base" in model:
-                    original = scene["rooms"][1]["slots"][key]["models"][model["base"]]
+                    original = scene["rooms"][0 if slot.get("kitchen") else 1]["slots"][slot.get("kitchen", key)]["models"][model["base"]]
                     self.assertEqual(model["slug"], original["slug"])
 
     @override_settings(KITCHEN_MODE="showroom")

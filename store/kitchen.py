@@ -30,7 +30,8 @@ def kitchen_scene():
         for key, slot in studio.items():
             for option in slot["models"]:
                 if "base" in option:
-                    option.update(bath["slots"][key]["models"][option["base"]])
+                    source = rooms[0] if slot.get("kitchen") else bath
+                    option.update(source["slots"][slot.get("kitchen", key)]["models"][option["base"]])
                 if option.get("slug") and not option.get("preview"):
                     models.append(option)
         published = products().filter(is_demo=False, slug__in=[m["slug"] for m in models])
