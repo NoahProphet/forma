@@ -6,7 +6,7 @@ from django.core.exceptions import ImproperlyConfigured
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
 DEMO_SHOP = os.getenv("FORMA_DEMO_SHOP", "0") == "1"
-KITCHEN_MODE = os.getenv("FORMA_KITCHEN_MODE", "demo")
+KITCHEN_MODE = os.getenv("FORMA_KITCHEN_MODE", "showroom")
 KITCHEN_SCENE = os.getenv("FORMA_KITCHEN_SCENE", "rasht-garden-v1")
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 if not SECRET_KEY:
@@ -16,7 +16,8 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 SITE_ORIGIN = os.getenv("FORMA_SITE_ORIGIN", "https://formamart.ir").rstrip("/")
-SHOWROOM_MAP_URL = os.getenv("FORMA_MAP_URL", "")
+SHOWROOM_COORDINATES = os.getenv("FORMA_MAP_COORDINATES") or "37.271646,49.567178"
+SHOWROOM_MAP_URL = os.getenv("FORMA_MAP_URL") or "https://maps.app.goo.gl/tHP3KBfqTudvRbYj6"
 SHOWROOM_WHATSAPP_URL = os.getenv("FORMA_WHATSAPP_URL", "")
 SHOWROOM_INSTAGRAM_URL = os.getenv("FORMA_INSTAGRAM_URL", "")
 

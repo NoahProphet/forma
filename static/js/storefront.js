@@ -1,4 +1,6 @@
 const mobileCatalog = window.matchMedia("(max-width: 1023px)");
+document.getElementById("form-errors")?.focus();
+
 const focusBeforeSwap = new WeakMap();
 
 // Keep the focused product readable in the narrow, horizontally scrolling comparison.
@@ -105,11 +107,13 @@ document.addEventListener("keydown", (event) => {
   details.open = false;
   details.querySelector("summary").focus();
 });
-document.addEventListener("pointerdown", (event) => {
+function closeOutsideDisclosure({ target }) {
   document.querySelectorAll("[data-disclosure][open]").forEach((details) => {
-    if (!details.contains(event.target)) details.open = false;
+    if (!details.contains(target)) details.open = false;
   });
-});
+}
+document.addEventListener("pointerdown", closeOutsideDisclosure);
+document.addEventListener("focusin", closeOutsideDisclosure);
 
 document.body.addEventListener("htmx:beforeRequest", ({ detail }) => {
   document.querySelectorAll("[data-network-status]").forEach((status) => { status.hidden = true; });

@@ -18,6 +18,21 @@ class ShowroomRequestTests(TestCase):
         self.client.get(self.variant.product.get_absolute_url())
         self.csrf = self.client.cookies["csrftoken"].value
 
+    def test_product_consultation_retains_finish_and_confirms_submission(self):
+        url = reverse("contact") + "?kind=consult&product=fixture&finish=chrome"
+        page = self.client.get(url)
+        self.assertContains(page, self.variant.sku)
+        self.assertContains(page, "kind=quote&amp;product=fixture&amp;finish=chrome")
+        data = {"name": "مشتری", "phone": "۰۹۱۱۰۰۰۰۰۰۰", "message": "ابعاد این مدل چقدر است؟"}
+        response = self.client.post(url, data, HTTP_X_CSRFTOKEN=self.csrf, follow=True)
+        self.assertEqual(response.redirect_chain, [(url + "#confirmation", 302)])
+        self.assertContains(response, 'id="confirmation"')
+        inquiry = Inquiry.objects.get()
+        self.assertEqual(inquiry.variant, self.variant)
+        self.assertEqual(inquiry.kind, Inquiry.Kind.CONSULT)
+        self.assertEqual(inquiry.message, data["message"])
+        self.assertEqual(self.client.get(url.replace("chrome", "unknown")).status_code, 404)
+
     def test_basket_request_keeps_snapshot_and_validates_available_stock(self):
         cart_url = reverse("cart-change", args=[self.variant.pk])
         data = {"operation": "add", "quantity": "۲"}

@@ -40,6 +40,9 @@ class InquiryForm(forms.ModelForm):
 
     def __init__(self, *args, kind, **kwargs):
         super().__init__(*args, **kwargs)
+        if kind == Inquiry.Kind.CONSULT:
+            self.fields["message"].label = "پرسش شما"
+            self.fields["message"].widget.attrs["placeholder"] = "نام محصول و سؤالتان را بنویسید"
         if kind != Inquiry.Kind.VISIT:
             self.fields.pop("preferred_date")
         elif "preferred_date" in self.fields:

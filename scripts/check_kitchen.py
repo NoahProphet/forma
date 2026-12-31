@@ -207,6 +207,82 @@ def failure_and_retry(browser,url):
     page.close()
 
 
+def showroom(browser, url, output):
+    for width in (390, 1366, 320):
+        page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=width < 500,
+                                reduced_motion="reduce" if width != 1366 else "no-preference")
+        page.set_default_timeout(5000)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        if width == 320:
+            page.add_init_script("""const context = HTMLCanvasElement.prototype.getContext;
+                HTMLCanvasElement.prototype.getContext = function(type,...args) {
+                  return type === 'webgl' ? null : context.call(this,type,...args);
+                }""")
+        page.goto(url + "#home-03")
+        ready(page)
+        root = page.locator("#home-03")
+        for room in scene(page)["rooms"]:
+            click(page, f'[data-room="{room["id"]}"]')
+            for key, slot in room["slots"].items():
+                hit = root.locator(f'[data-slot="{key}"]')
+                hit.tap() if width < 500 else hit.click()
+                expect(root.locator(f'[data-category="{key}"]')).to_have_attribute("aria-pressed", "true")
+                if len(slot["models"]) > 1:
+                    click(page, '[data-model="1"]')
+                expect(root.locator(".k-options h3")).to_have_text(slot["models"][-1]["name"])
+            for view in ("B", "C", "A"):
+                click(page, f'[data-camera="{view}"]')
+                expect(root.locator(f'[data-camera="{view}"]')).to_have_attribute("aria-pressed", "true")
+            box = root.locator(".k-viewport").bounding_box()
+            x, y = box["x"]+box["width"]*.5, box["y"]+box["height"]*.4
+            page.mouse.move(x, y)
+            page.mouse.down()
+            page.mouse.move(x-60, y, steps=4)
+            page.mouse.up()
+            assert int(root.locator("#k-angle").input_value()) > 0
+            click(page, "[data-front]")
+            click(page, "[data-plus]")
+            root.locator(".k-viewport").press("ArrowLeft")
+            root.locator(".k-viewport").press("Escape")
+            click(page, '[data-surface="2"]')
+            for key in ("Home", "End"):
+                root.locator("#k-angle").press(key)
+                page.wait_for_function("() => document.querySelector('.k-render:not([hidden])')")
+                if output:
+                    output.mkdir(exist_ok=True, parents=True)
+                    root.screenshot(path=output / f"{room['id']}-{width}-{key}.jpg")
+            assert root.evaluate("el => el.scrollWidth <= el.clientWidth+1")
+            click(page, "[data-list]")
+            expect(root.locator(".k-dialog li")).to_have_count(len(room["slots"])+1)
+            link = root.locator(".k-dialog input").input_value()
+            page.keyboard.press("Escape")
+            click(page, ".k-reset")
+            page.goto(link)
+            ready(page)
+            expect(root.locator('[data-surface="2"]')).to_have_attribute("aria-pressed", "true")
+            expect(root.locator('[data-model="1"]')).to_have_attribute("aria-pressed", "true")
+            click(page, ".k-reset")
+        assert not errors, errors
+        page.close()
+        # Isolate the failure from decoded images still cached by the browser.
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        root = page.locator("#home-03")
+        page.goto(url + "?room=rasht-bath&choices=000#home-03")
+        ready(page)
+        page.route("**/rasht-bath/vanity.webp", lambda route: route.abort())
+        root.locator('[data-model="1"]').click()
+        expect(root.locator(".k-retry")).to_be_visible()
+        page.unroute("**/rasht-bath/vanity.webp")
+        click(page, ".k-retry")
+        expect(root.locator('[data-model="1"]')).to_have_attribute("aria-pressed", "true")
+        assert not errors, errors
+        print(f"{width}px showroom passed")
+        page.close()
+
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--url",default="http://127.0.0.1:8011/")
@@ -215,6 +291,14 @@ if __name__=="__main__":
     args=cli.parse_args()
     with sync_playwright() as runner:
         browser=getattr(runner, args.engine).launch()
+        probe = browser.new_page()
+        probe.goto(args.url)
+        current = "rooms" in scene(probe)
+        probe.close()
+        if current:
+            showroom(browser, args.url, args.output)
+            browser.close()
+            raise SystemExit
         hotspot_visibility(browser,args.url)
         functional(browser,args.url)
         failure_and_retry(browser,args.url)

@@ -8,6 +8,7 @@
       </div>
       <nav aria-label="فروشگاه و راهنما">
         <h2>فروشگاه و راهنما</h2>
+        <a href="{% url 'contact' %}?kind=consult#request">پشتیبانی و مشاوره خرید</a>
         <a href="{% url 'shop' %}">مشاهده محصولات</a>
         <a href="{% url 'compare' %}">مقایسه محصولات</a>
         <a href="{% url 'faq' %}">پرسش‌های متداول</a>
@@ -21,12 +22,13 @@
       {% if request.resolver_match.url_name != 'home' %}
       <div>
         <h2>شوروم رشت</h2>
-        <address>{{ showroom_address }}</address>
+        <address><a href="{{ showroom_map }}" target="_blank" rel="noopener noreferrer" title="نمایش روی نقشه">{{ showroom_address }}</a></address>
         <a href="tel:{{ showroom_phone }}"><bdi dir="ltr">{{ showroom_phone }}</bdi></a>
         <a href="tel:{{ showroom_mobile }}"><bdi dir="ltr">{{ showroom_mobile }}</bdi></a>
         {% if showroom_instagram %}<a href="{{ showroom_instagram }}">اینستاگرام فرما</a>{% endif %}
       </div>
       {% endif %}
     </div>
+    <div class="footer-signature" dir="ltr" aria-hidden="true">HYPERFORMA</div>
   </div>
 </footer>

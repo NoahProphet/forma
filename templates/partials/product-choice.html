@@ -58,6 +58,7 @@
       {% else %}
       <a class="button purchase-button" href="{% url 'contact' %}?kind=quote&amp;product={{ product.slug }}{% if variant %}&amp;finish={{ variant.finish.slug }}{% endif %}#request">درخواست قیمت و موجودی {% include "partials/icon.html" with name="arrow" %}</a>
       {% endif %}
+      <a class="text-link product-help" href="{% url 'contact' %}?kind=consult&amp;product={{ product.slug }}{% if variant %}&amp;finish={{ variant.finish.slug }}{% endif %}#request">{% include "partials/icon.html" with name="chat" %} پرسش و مشاوره دربارهٔ این محصول</a>
       <a class="text-link" href="{% url 'contact' %}?kind=visit#request">هماهنگی بازدید از شوروم {% include "partials/icon.html" with name="arrow" %}</a>
       <p id="product-loading" class="htmx-indicator loading-label" role="status">در حال به‌روزرسانی…</p>
       {% include "partials/add-status.html" %}

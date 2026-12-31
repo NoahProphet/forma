@@ -4,24 +4,52 @@
 {% block taste_meta %}<meta name="page-type" content="place"><meta name="page-kind" content="place">{% endblock %}
 {% block body_class %}home-page{% endblock %}
 {% block page_scripts %}
-  {% if kitchen %}<link rel="stylesheet" href="{% static 'css/kitchen.css' %}?v=2"><script defer src="{% static 'js/kitchen.js' %}?v=2"></script>{% endif %}
+  <script defer src="{% static 'js/showcase.js' %}?v=3"></script>
+  {% if kitchen %}<link rel="stylesheet" href="{% static 'css/kitchen.css' %}?v=4">{% if kitchen.rooms %}<link rel="stylesheet" href="{% static 'css/studio.css' %}?v=1"><script defer src="{% static 'js/room-camera.js' %}?v=1"></script>{% endif %}<script defer src="{% static 'js/kitchen.js' %}?v=5"></script>{% endif %}
 {% endblock %}
 {% block content %}
-<section class="hero" aria-labelledby="hero-heading" data-enter>
+<div class="wrap showcase">
+<section class="hero glass-tile" aria-labelledby="hero-heading" data-enter>
   <picture class="hero-media">
     <source media="(max-width: 640px)" srcset="{% static 'media/hero-mobile.jpg' %}">
     <img src="{% static 'media/hero.jpg' %}" width="1902" height="827" alt="جزیره سنگی و کابینت گردویی در نور روز" fetchpriority="high">
   </picture>
   <div class="wrap hero-layout">
     <div class="hero-copy">
-      <h1 id="hero-heading">تجهیزات آشپزخانه و سرویس بهداشتی</h1>
-      <p>سینک، شیرآلات، هود و اجاق در شوروم فرما در رشت.</p>
-      <a class="hero-link" href="{% url 'shop' %}">مشاهده محصولات {% include "partials/icon.html" with name="arrow" %}</a>
+      <span class="overline" dir="ltr">Hyperforma</span>
+      <h1 id="hero-heading">تجهیزات آشپزخانه<br>و سرویس بهداشتی</h1>
+      <p>سینک، شیرآلات، هود و اجاق در شوروم رشت</p>
+      <div class="hero-actions">
+        <a class="hero-link" href="{% url 'shop' %}">مشاهده محصولات {% include "partials/icon.html" with name="arrow" %}</a>
+        {% if kitchen.rooms %}<a class="hero-link" href="#home-03">شوروم تعاملی {% include "partials/icon.html" with name="arrow" %}</a>{% endif %}
+      </div>
     </div>
   </div>
 </section>
 
+{% include "partials/showcase.html" %}
+</div>
 {% include "partials/home-categories.html" %}
+{% if selections %}
+<section class="wrap collection" aria-labelledby="collection-title">
+  <header class="section-heading">
+    <h2 id="collection-title">منتخب فرما</h2>
+    <div class="collection-controls" hidden>
+      <button type="button" aria-label="محصول قبلی" data-step="-1">{% include "partials/icon.html" with name="arrow" %}</button>
+      <button type="button" aria-label="محصول بعدی" data-step="1">{% include "partials/icon.html" with name="arrow" %}</button>
+    </div>
+  </header>
+  <div class="collection-track">
+    {% for item in selections %}
+    <a class="collection-item glass-tile" href="{{ item.get_absolute_url }}">
+      {% if item.image %}<img src="{{ item.image.url }}" loading="lazy" decoding="async" alt="">{% endif %}
+      <div><strong>{{ item.name }}</strong>{% include "partials/icon.html" with name="arrow" %}</div>
+      <span class="quiet"><bdi>{{ item.brand.name }}</bdi> · <bdi>{{ item.model }}</bdi></span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 
 {% if kitchen %}
 {% include "kitchen/scene.html" %}
@@ -74,7 +102,7 @@
   <div class="wrap visit-inner">
     <div>
       <h2 id="visit-heading">شوروم فرما در رشت</h2>
-      <address>{{ showroom_address }}</address>
+      <address><a href="{{ showroom_map }}" target="_blank" rel="noopener noreferrer" title="نمایش روی نقشه">{{ showroom_address }}</a></address>
       <div class="contact-links">
         <a class="text-link" href="tel:{{ showroom_phone }}"><bdi dir="ltr">{{ showroom_phone }}</bdi></a>
         <a class="text-link" href="tel:{{ showroom_mobile }}"><bdi dir="ltr">{{ showroom_mobile }}</bdi></a>
