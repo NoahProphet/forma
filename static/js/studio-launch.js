@@ -36,7 +36,8 @@
       message.append(fallback);
     } finally { opening = false; }
   }
-  launch.onclick = () => open(null);
+  launch.onclick = () => open(new URLSearchParams({studio:
+    document.querySelector('[data-room="rasht-kitchen"][aria-pressed="true"]')?"kitchen":"bath"}));
   const query = new URLSearchParams(location.search);
-  if (["bath","wc"].includes(query.get("studio"))) open(query);
+  if (["bath","wc","kitchen"].includes(query.get("studio"))) open(query);
 })();

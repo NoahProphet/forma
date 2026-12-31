@@ -1,5 +1,6 @@
 """Three.js studio checks. Run against a local Django server."""
 import argparse
+import re
 from playwright.sync_api import sync_playwright, expect
 
 
@@ -22,6 +23,26 @@ def verify(browser, url, width):
     expect(dialog.locator(".st-load")).to_be_hidden(timeout=30000)
     assert dialog.evaluate("el=>el.scrollWidth <= el.clientWidth")
     assert canvas.bounding_box()["width"] >= min(width-1, 620)
+    expect(dialog.locator('[data-space="kitchen"]')).to_have_attribute("aria-pressed","true")
+    rect=canvas.bounding_box()
+    x,y=rect["x"]+rect["width"]*.53, rect["y"]+rect["height"]*.3
+    if width>780:
+        page.mouse.move(x,y)
+        expect(dialog.locator(".st-hover")).to_be_visible()
+        page.mouse.click(x,y)
+        expect(dialog.locator('[data-fixture="cabinet"]')).to_have_attribute("aria-pressed","true")
+        page.mouse.move(5,5)
+        expect(dialog.locator(".st-hover")).to_be_hidden()
+    else:
+        page.touchscreen.tap(x,y)
+        expect(dialog.locator('[data-fixture="hob"]')).to_have_attribute("aria-pressed","true")
+    dialog.locator('[data-fixture="mixer"]').click()
+    dialog.locator('[data-color="satin"]').click()
+    expect(dialog.locator(".st-item")).to_have_attribute("href",re.compile(".*finish=matte-chrome"))
+    expect(dialog.locator(".st-stage")).to_have_attribute("data-view","full")
+    dialog.locator('[data-distance="-1"]').click()
+    expect(dialog.locator(".st-stage")).to_have_attribute("data-view","mixer")
+    dialog.locator('[data-space="bath"]').click()
     canvas.press("ArrowRight")
     canvas.press("+")
     dialog.locator("[data-home]").click()

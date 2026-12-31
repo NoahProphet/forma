@@ -1,12 +1,13 @@
 {% load static %}
-<button type="button" class="studio-open button" aria-haspopup="dialog" data-module="{% static 'studio/viewer.js' %}?v=2">
+<button type="button" class="studio-open button" aria-haspopup="dialog" data-module="{% static 'studio/viewer.js' %}?v=5">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10Z M2 7.5 12 13l10-5.5M12 13v10"/></svg>
-  حمام و سرویس سه‌بعدی
+  ورود به استودیوی سه‌بعدی
 </button>
 <dialog class="studio" aria-label="استودیوی سه‌بعدی فرما">
   <div class="st-head">
     <strong>استودیوی فرما</strong>
     <div role="group" aria-label="انتخاب فضا">
+      <button data-space="kitchen" aria-pressed="false">آشپزخانه</button>
       <button data-space="bath" aria-pressed="true">حمام</button>
       <button data-space="wc" aria-pressed="false">سرویس بهداشتی</button>
     </div>
@@ -18,6 +19,11 @@
         <button data-day aria-pressed="false">نور شب</button>
         <button data-home>نمای کامل</button>
       </div>
+      <div class="st-material" role="group" aria-label="پوشش دیوار">
+        <button data-style="0"><i></i>تراورتن</button>
+        <button data-style="1"><i></i>سنگ تیره</button>
+        <button data-style="2"><i></i>چوب</button>
+      </div>
       <div class="st-zoom">
         <button data-distance="1" aria-label="دور شدن">−</button>
         <button data-distance="-1" aria-label="نزدیک شدن">+</button>
@@ -28,16 +34,23 @@
     <aside class="st-panel">
       <div class="st-slots" role="group" aria-label="تجهیزات"></div>
       <div class="st-options" role="group" aria-label="انتخاب مدل"></div>
+      <div class="st-colors">
+        <span></span>
+        <div role="group" aria-label="رنگ محصول"></div>
+        <small>رنگ‌ها برای بررسی طرح‌اند. موجودی رنگ را از فروشگاه بپرسید.</small>
+      </div>
       <span class="st-demo" hidden>پیش‌نمایش طراحی · خارج از فهرست فروش</span>
       <p class="st-notice" hidden role="alert">بارگیری مدل انجام نشد. دوباره تلاش کنید.</p>
       <h3></h3>
       <p class="st-description"></p>
-      <a class="text-link st-item" hidden>مشاهده محصول</a>
-      <div class="st-material" role="group" aria-label="انتخاب متریال">
-        <button data-style="0"><i></i>تراورتن</button>
-        <button data-style="1"><i></i>سنگ تیره</button>
-        <button data-style="2"><i></i>چوب</button>
+      <div class="st-links">
+        <a class="text-link st-item" hidden>مشاهده محصول</a>
+        <button type="button" class="text-link st-photo" aria-expanded="false" hidden>عکس کاتالوگ</button>
       </div>
+      <figure class="st-photo-preview" hidden>
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
       <details>
         <summary>فهرست انتخاب‌ها</summary>
         <ul></ul>
@@ -49,4 +62,4 @@
     </aside>
   </div>
 </dialog>
-<script defer src="{% static 'js/studio-launch.js' %}?v=1"></script>
+<script defer src="{% static 'js/studio-launch.js' %}?v=2"></script>

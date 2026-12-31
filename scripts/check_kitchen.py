@@ -226,7 +226,11 @@ def showroom(browser, url, output):
             click(page, f'[data-room="{room["id"]}"]')
             for key, slot in room["slots"].items():
                 hit = root.locator(f'[data-slot="{key}"]')
-                hit.tap() if width < 500 else hit.click()
+                if width < 500:
+                    expect(hit).to_be_hidden()
+                    root.locator(f'[data-category="{key}"]').tap()
+                else:
+                    hit.click()
                 expect(root.locator(f'[data-category="{key}"]')).to_have_attribute("aria-pressed", "true")
                 if len(slot["models"]) > 1:
                     click(page, '[data-model="1"]')

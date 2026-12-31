@@ -67,7 +67,9 @@
 .showroom .k-viewport {aspect-ratio:3/2}
 .showroom .k-hit {opacity:1;pointer-events:auto}
 .showroom .k-hit::after {content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:40px;height:40px}
-.showroom .k-pin {width:25px;height:25px}
+.showroom .k-pin {width:30px;height:30px;visibility:hidden}
+.showroom .k-hit:is(:hover,:focus-visible) .k-pin {visibility:visible}
+@media(max-width:780px),(hover:none),(pointer:coarse){.showroom .k-hit-layer{display:none}}
 .showroom .k-hit[aria-pressed=true]:hover .k-pin::before {background:white}
 .k-rooms {border-radius:12px;background:var(--stone);display:flex;gap:.2rem;border:1px solid var(--line);padding:.2rem}
 .k-rooms button {border-radius:var(--control-radius);transition:background .18s,color .18s;min-height:44px;padding:.4rem 1.3rem;font-weight:600;font-size:var(--text-meta)}

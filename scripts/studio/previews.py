@@ -13,16 +13,19 @@ with sync_playwright() as pw:
  output=Path('static/studio/previews')
  output.mkdir(exist_ok=True)
  slots=json.loads(Path('store/kitchens/studio.json').read_text('utf8'))
- for key in ['shower','mirror','tap','vanity','plate','toilet']:
-  if key=='plate':
+ for key in ['cabinet','oven','hob','sink','mixer','shower','mirror','tap','vanity','plate','toilet']:
+  if len(sys.argv)>2 and key not in sys.argv[2:]: continue
+  if key in ('shower','mirror','tap','vanity') and panel.locator('[data-space=bath]').get_attribute('aria-pressed')!='true': panel.locator('[data-space=bath]').click()
+  if key in ('plate','toilet') and panel.locator('[data-space=wc]').get_attribute('aria-pressed')!='true':
    panel.locator('[data-space=wc]').click()
    p.wait_for_selector('[data-fixture=plate]')
   panel.locator(f'[data-fixture="{key}"]').click()
+  panel.locator('[data-distance="-1"]').dispatch_event("click")
   for i,m in enumerate(slots[key]['models']):
    btn=panel.locator(f'[data-choice="{i}"]')
    btn.click()
    expect(btn).to_have_attribute('aria-pressed','true')
-   p.wait_for_timeout(180)
+   p.wait_for_timeout(350)
    panel.locator('canvas').screenshot(path=output/(m['id']+'.jpg'),quality=88)
   panel.locator('[data-choice="0"]').click()
   print(key,flush=True)

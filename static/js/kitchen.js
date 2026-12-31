@@ -391,7 +391,6 @@
       viewport.dataset.hotspots = "keyboard";
       if (rooms && zoom > 1) {
         active = target.dataset.slot;
-        centerOnSelection();
         paintOptions();
       }
     }
@@ -438,7 +437,7 @@
       active = key;
       start();
       paintOptions();
-      if (zoom>1) centerOnSelection();
+      if (!rooms && zoom>1) centerOnSelection();
       if (b.dataset.slot && event.detail===0) picker.querySelector('[data-model][aria-pressed="true"]')?.focus();
     } else if (b.dataset.camera) {
       if (rooms) {
