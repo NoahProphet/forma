@@ -1,0 +1,13 @@
+{% if form.errors %}
+<div id="form-errors" class="notice error field-errors" tabindex="-1" role="alert">
+  {{ form.non_field_errors }}
+  {% if form.errors|length > 1 or not form.non_field_errors %}
+    <p>این بخش‌ها را بررسی کنید و دوباره فرم را بفرستید.</p>
+    <ul>
+      {% for field in form %}{% if field.errors %}
+        <li><a href="#{{ field.id_for_label }}">{{ field.label }}</a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endif %}

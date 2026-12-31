@@ -139,13 +139,14 @@ def home_category_tiles(items, categories):
 
 def home(request):
     items = products()
+    selections = list(with_cards(items.filter(featured=True).order_by("pk")[:8]))
     categories = list(Category.objects.annotate(has_products=Exists(items.filter(category_id=OuterRef("pk")))))
     return page(
         request, "home.html", "تجهیزات آشپزخانه و سرویس بهداشتی در رشت",
         "فروشگاه و شوروم فرما در رشت. محصولات آشپزخانه، سرویس بهداشتی و ساختمان را ببینید، مقایسه کنید و برای بازدید یا استعلام هماهنگ کنید.",
         home_categories=home_category_tiles(items, categories), kitchen=kitchen_scene(),
         building_consult=any(category.slug == "building" and not category.has_products for category in categories),
-        featured=with_cards(items.filter(featured=True).order_by("pk")).first(),
+        featured=next(iter(selections), None), selections=selections,
         projects=project_cards(projects()[:2]),
     )
 
@@ -470,7 +471,7 @@ def contact(request):
     kind = kind if kind in kinds else Inquiry.Kind.CONSULT
     slug = filter_value(request, "product")
     finish = filter_value(request, "finish")
-    selected_product = get_object_or_404(products(), slug=slug) if slug and kind == Inquiry.Kind.QUOTE else None
+    selected_product = get_object_or_404(products(), slug=slug) if slug and kind in (Inquiry.Kind.QUOTE, Inquiry.Kind.CONSULT) else None
     variant = get_object_or_404(selected_product.variants.select_related("finish"), finish__slug=finish) if selected_product and finish else None
     form = InquiryForm(request.POST if request.method == "POST" else None, kind=kind)
     if request.method == "POST" and form.is_valid():
@@ -481,7 +482,7 @@ def contact(request):
             inquiry.basket = [{"product": selected_product.name, "model": selected_product.model}]
         inquiry.save()
         messages.success(request, f"درخواست شما با شماره پیگیری {inquiry.pk} ثبت شد.")
-        return redirect(request.get_full_path() + "#request")
+        return redirect(request.get_full_path() + "#confirmation")
     return page(request, "contact.html", "تماس و بازدید از شوروم فرما در رشت",
                 "نشانی و تلفن شوروم فرما در رشت. درخواست مشاوره، استعلام قیمت یا هماهنگی بازدید ثبت کنید.",
                 kinds=kinds, kind=kind, form=form, selected_product=selected_product, variant=variant, private_page=True)

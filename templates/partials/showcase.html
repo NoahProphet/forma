@@ -1,0 +1,15 @@
+{% load static %}
+<div class="showcase-side">
+  <a class="glass-tile showroom-tile" href="{{ showroom_map }}" target="_blank" rel="noopener noreferrer">
+    <img src="{% static 'media/hood.jpg' %}" width="1000" height="667" alt="">
+    <span class="round-icon">{% include "partials/icon.html" with name="pin" %}</span>
+    <strong>شوروم رشت</strong>
+    <span>نمایش روی نقشه {% include "partials/icon.html" with name="arrow" %}</span>
+  </a>
+  <section class="glass-tile help-tile" aria-labelledby="help-heading">
+    <span class="round-icon">{% include "partials/icon.html" with name="chat" %}</span>
+    <h2 id="help-heading">پشتیبانی و مشاوره</h2>
+    <p>برای انتخاب مدل، ابعاد و رنگ از ما بپرسید.</p>
+    <a class="text-link" href="{% url 'contact' %}?kind=consult#request">ثبت پرسش {% include "partials/icon.html" with name="arrow" %}</a>
+  </section>
+</div>

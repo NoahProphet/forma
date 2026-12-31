@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% load static %}
 {% block content %}
 <div class="wrap page-shell">
   <nav class="breadcrumbs" aria-label="مسیر صفحه"><a href="{% url 'home' %}">خانه</a><span>/</span><span aria-current="page">تماس با ما</span></nav>
@@ -12,21 +11,29 @@
       <div class="contact-links">
         <a class="button" href="tel:{{ showroom_phone }}">{% include "partials/icon.html" with name="phone" %} تماس با شوروم <bdi>{{ showroom_phone }}</bdi></a>
         <a class="text-link" href="tel:{{ showroom_mobile }}">همراه شوروم <bdi>{{ showroom_mobile }}</bdi></a>
-        {% if showroom_map %}<a class="text-link" href="{{ showroom_map }}">نشانی روی نقشه {% include "partials/icon.html" with name="arrow" %}</a>{% endif %}
         {% if showroom_whatsapp %}<a class="text-link" href="{{ showroom_whatsapp }}">پیام در واتس‌اپ {% include "partials/icon.html" with name="arrow" %}</a>{% endif %}
         {% if showroom_instagram %}<a class="text-link" href="{{ showroom_instagram }}">اینستاگرام فرما {% include "partials/icon.html" with name="arrow" %}</a>{% endif %}
       </div>
+      <div class="showroom-map">
+        <iframe title="موقعیت شوروم فرما روی نقشهٔ رشت" loading="lazy" allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+                src="https://www.google.com/maps?q={{ showroom_coordinates }}&amp;z=18&amp;hl=fa&amp;output=embed"></iframe>
+        <div class="contact-links">
+          <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ showroom_coordinates }}" target="_blank" rel="noopener noreferrer">{% include "partials/icon.html" with name="pin" %} مسیریابی تا شوروم</a>
+          <a class="text-link" href="{{ showroom_map }}" target="_blank" rel="noopener noreferrer">باز کردن نقشه {% include "partials/icon.html" with name="arrow" %}</a>
+        </div>
+      </div>
     </section>
     <section class="request-section" id="request">
-      <h2>درخواست از شوروم</h2>
+      <h2>پشتیبانی و مشاوره</h2>
       <nav class="category-nav inquiry-kinds" aria-label="نوع درخواست">
-        {% for option in kinds %}<a href="{% url 'contact' %}?kind={{ option.value }}{% if option.value == 'quote' and selected_product %}&amp;product={{ selected_product.slug }}{% if variant %}&amp;finish={{ variant.finish.slug }}{% endif %}{% endif %}#request"{% if kind == option.value %} class="selected" aria-current="page"{% endif %}>{{ option.label }}</a>{% endfor %}
+        {% for option in kinds %}<a href="{% url 'contact' %}?kind={{ option.value }}{% if option.value != 'visit' and selected_product %}&amp;product={{ selected_product.slug }}{% if variant %}&amp;finish={{ variant.finish.slug }}{% endif %}{% endif %}#request"{% if kind == option.value %} class="selected" aria-current="page"{% endif %}>{{ option.label }}</a>{% endfor %}
       </nav>
+      {% if kind == 'consult' %}<p>دربارهٔ انتخاب مدل، ابعاد، رنگ یا نصب محصول بپرسید. برای پاسخ با شما تماس می‌گیریم.</p>{% endif %}
       {% if selected_product %}<p class="notice">{{ selected_product.name }}{% if variant %} · {{ variant.finish.name }} · <bdi>{{ variant.sku }}</bdi>{% endif %}{% if selected_product.is_demo %} · نمونه توسعه{% endif %}</p>{% endif %}
       {% if kind == 'visit' %}<p>زمان پیشنهادی را وارد کنید. برای تأیید زمان بازدید با شوروم هماهنگ کنید.</p>{% endif %}
       {% include "partials/inquiry-form.html" %}
     </section>
-    <img class="contact-photo" loading="lazy" src="{% static 'media/hood.jpg' %}" width="1000" height="667" alt="نمونه چیدمان آشپزخانه با هود دیواری">
   </div>
 </div>
 {% endblock %}

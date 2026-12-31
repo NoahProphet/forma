@@ -31,8 +31,10 @@ def main():
             page.goto(args.url + paths[listing])
             paths[name] = page.locator(selector).first.get_attribute("href")
         page.goto(args.url + "/#home-03")
-        page.locator(".k-selection a").wait_for()
-        paths["preview"] = page.locator(".k-selection a").get_attribute("href")
+        if page.locator("#home-03:not(.showroom)").count():
+            preview = page.locator(".k-selection a")
+            preview.wait_for()
+            paths["preview"] = preview.get_attribute("href")
         for width in args.widths:
             page.set_viewport_size({"width": width, "height": 844 if width < 768 else 960})
             for name, path in paths.items():

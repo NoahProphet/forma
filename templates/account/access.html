@@ -7,7 +7,7 @@
   <form class="account-form" method="post">
     {% csrf_token %}
     {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-    {% if form.non_field_errors %}<div class="notice error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% include "partials/form-errors.html" %}
     {% for field in form %}
     <div class="account-field{% if field.errors %} field-error{% endif %}">
       {{ field.label_tag }}

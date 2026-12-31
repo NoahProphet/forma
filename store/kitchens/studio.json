@@ -1,0 +1,159 @@
+{
+  "vanity": {
+    "name": "روشویی",
+    "models": [
+      {
+        "id": "vita4020",
+        "base": 0,
+        "width": 1,
+        "depth": 0.45,
+        "front": "walnut"
+      },
+      {
+        "id": "vita3088",
+        "base": 1,
+        "width": 0.5,
+        "depth": 0.4,
+        "front": "black"
+      },
+      {
+        "id": "reed",
+        "label": "روشویی شیاردار",
+        "name": "روشویی شیاردار",
+        "description": "کابینت ۸۰ سانتی‌متری با درهای شیاردار و رویهٔ سفید.",
+        "preview": true,
+        "width": 0.8,
+        "depth": 0.455,
+        "front": "reed"
+      }
+    ]
+  },
+  "shower": {
+    "name": "علم دوش",
+    "models": [
+      {
+        "id": "federico",
+        "base": 0,
+        "shape": "square"
+      },
+      {
+        "id": "universe",
+        "base": 1,
+        "shape": "disc"
+      },
+      {
+        "id": "graphite",
+        "label": "دوش گرافیتی",
+        "name": "دوش گرافیتی",
+        "description": "دوش بارانی دایره‌ای با بدنهٔ مشکی مات و سردوش دستی.",
+        "preview": true,
+        "shape": "disc",
+        "metal": "black"
+      }
+    ]
+  },
+  "plate": {
+    "name": "کلید فلاش",
+    "models": [
+      {
+        "id": "fiora",
+        "base": 0,
+        "metal": "chrome"
+      },
+      {
+        "id": "fiora-black",
+        "base": 1,
+        "metal": "black"
+      },
+      {
+        "id": "duo",
+        "label": "کلید دایره‌ای",
+        "name": "کلید دایره‌ای",
+        "description": "دو کلید گرد با اندازه‌های متفاوت و پرداخت شامپاینی.",
+        "preview": true,
+        "shape": "circle",
+        "metal": "champagne"
+      }
+    ]
+  },
+  "tap": {
+    "name": "شیر روشویی",
+    "models": [
+      {
+        "slug": "shoder-eed0d58fc0",
+        "name": "شیر روشویی ثابت شودر مدل مودیکا",
+        "label": "مودیکا",
+        "description": "شیر روشویی ثابت شودر مدل مودیکا به کارتریج سرامیکی مجهز است. پرلاتور این مدل جریان آب را کاهش می‌دهد.",
+        "id": "modica",
+        "shape": "modica"
+      },
+      {
+        "slug": "shoder-9cc28fff9f",
+        "name": "شیر روشویی ثابت شودر مدل اولا",
+        "label": "اولا",
+        "description": "شیر روشویی ثابت شودر مدل اولا به کارتریج سرامیکی ۳۵ میلی‌متری مجهز است.",
+        "id": "ola",
+        "shape": "ola"
+      },
+      {
+        "id": "arch",
+        "label": "شیر قوسی",
+        "name": "شیر قوسی",
+        "description": "بدنهٔ منحنی با اهرم جانبی و پرداخت شامپاینی.",
+        "preview": true,
+        "shape": "arch",
+        "metal": "champagne"
+      }
+    ]
+  },
+  "mirror": {
+    "name": "آینه",
+    "models": [
+      {
+        "id": "halo",
+        "label": "مستطیل نورانی",
+        "name": "مستطیل نورانی",
+        "description": "آینه با نوار نور پیرامونی، متناسب با عرض روشویی.",
+        "preview": true,
+        "shape": "panel"
+      },
+      {
+        "id": "round",
+        "label": "گرد برنزی",
+        "name": "گرد برنزی",
+        "description": "آینهٔ گرد با لبهٔ باریک برنزی و نور مخفی.",
+        "preview": true,
+        "shape": "circle"
+      },
+      {
+        "id": "capsule",
+        "label": "کپسولی",
+        "name": "کپسولی",
+        "description": "آینهٔ قدی با لبه‌های منحنی و قاب مشکی.",
+        "preview": true,
+        "shape": "capsule"
+      }
+    ]
+  },
+  "toilet": {
+    "name": "توالت",
+    "models": [
+      {
+        "id": "wall",
+        "label": "وال‌هنگ",
+        "name": "وال‌هنگ",
+        "description": "توالت دیواری با کاسهٔ سفید و لبهٔ منحنی.",
+        "preview": true,
+        "asset": "wc.glb"
+      },
+      {
+        "id": "soft",
+        "label": "چهارگوش",
+        "name": "چهارگوش",
+        "description": "توالت دیواری با فرم چهارگوش و گوشه‌های گرد.",
+        "preview": true,
+        "shape": "soft"
+      }
+    ]
+  }
+}

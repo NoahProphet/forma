@@ -2,15 +2,18 @@
   "name": "forma-storefront",
   "private": true,
   "scripts": {
-    "build": "node scripts/vendor-assets.mjs && tailwindcss -i styles/storefront.css -o static/css/storefront.css --minify",
+    "studio": "esbuild scripts/studio/main.js --bundle --minify --format=esm --target=es2020 --outfile=static/studio/viewer.js --legal-comments=linked",
+    "build": "npm run studio && node scripts/vendor-assets.mjs && tailwindcss -i styles/storefront.css -o static/css/storefront.css --minify",
     "watch": "node scripts/vendor-assets.mjs && tailwindcss -i styles/storefront.css -o static/css/storefront.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.1.18",
+    "esbuild": "^0.25.12",
     "tailwindcss": "4.1.18"
   },
   "dependencies": {
+    "@fontsource-variable/vazirmatn": "5.2.8",
     "htmx.org": "2.0.11",
-    "@fontsource-variable/vazirmatn": "5.2.8"
+    "three": "^0.180.0"
   }
 }

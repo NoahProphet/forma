@@ -1,0 +1,52 @@
+{% load static %}
+<button type="button" class="studio-open button" aria-haspopup="dialog" data-module="{% static 'studio/viewer.js' %}?v=2">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10Z M2 7.5 12 13l10-5.5M12 13v10"/></svg>
+  حمام و سرویس سه‌بعدی
+</button>
+<dialog class="studio" aria-label="استودیوی سه‌بعدی فرما">
+  <div class="st-head">
+    <strong>استودیوی فرما</strong>
+    <div role="group" aria-label="انتخاب فضا">
+      <button data-space="bath" aria-pressed="true">حمام</button>
+      <button data-space="wc" aria-pressed="false">سرویس بهداشتی</button>
+    </div>
+    <button class="st-close" aria-label="بستن" autofocus>×</button>
+  </div>
+  <div class="st-content">
+    <div class="st-stage" dir="ltr">
+      <div class="st-tools" dir="rtl">
+        <button data-day aria-pressed="false">نور شب</button>
+        <button data-home>نمای کامل</button>
+      </div>
+      <div class="st-zoom">
+        <button data-distance="1" aria-label="دور شدن">−</button>
+        <button data-distance="-1" aria-label="نزدیک شدن">+</button>
+      </div>
+      <span class="st-hint" dir="rtl">برای چرخش بکشید و برای انتخاب روی محصول بزنید.</span>
+      <div class="st-load" dir="rtl" role="status">در حال آماده‌سازی فضای سه‌بعدی…</div>
+    </div>
+    <aside class="st-panel">
+      <div class="st-slots" role="group" aria-label="تجهیزات"></div>
+      <div class="st-options" role="group" aria-label="انتخاب مدل"></div>
+      <span class="st-demo" hidden>پیش‌نمایش طراحی · خارج از فهرست فروش</span>
+      <p class="st-notice" hidden role="alert">بارگیری مدل انجام نشد. دوباره تلاش کنید.</p>
+      <h3></h3>
+      <p class="st-description"></p>
+      <a class="text-link st-item" hidden>مشاهده محصول</a>
+      <div class="st-material" role="group" aria-label="انتخاب متریال">
+        <button data-style="0"><i></i>تراورتن</button>
+        <button data-style="1"><i></i>سنگ تیره</button>
+        <button data-style="2"><i></i>چوب</button>
+      </div>
+      <details>
+        <summary>فهرست انتخاب‌ها</summary>
+        <ul></ul>
+        <a class="text-link" href="tel:{{ showroom_phone }}">استعلام قیمت از شوروم</a>
+      </details>
+      <button class="button st-copy">کپی پیوند طراحی</button>
+      <input class="st-url" readonly hidden dir="ltr" aria-label="پیوند طرح">
+      <small>مدل‌ها تقریبی‌اند. ابعاد و جزئیات نصب را با مشخصات سازنده بررسی کنید.</small>
+    </aside>
+  </div>
+</dialog>
+<script defer src="{% static 'js/studio-launch.js' %}?v=1"></script>

@@ -21,9 +21,62 @@ class KitchenDeploymentTests(TestCase):
         with self.settings(DEBUG=config["DEBUG"], KITCHEN_MODE=config["KITCHEN_MODE"]):
             response = self.client.get(reverse("home"), secure=True)
             self.assertContains(response, 'id="home-03"')
-            self.assertContains(response, "نسخه نمایشی با محصولات فرضی")
-            self.assertContains(response, 'data-camera="B"')
+            self.assertNotContains(response, "محصولات فرضی")
+            self.assertContains(response, 'data-room="rasht-bath"')
             self.assertContains(response, f'href="{reverse("shop")}"')
+
+
+    @override_settings(KITCHEN_MODE="showroom", DEMO_SHOP=False)
+    def test_curated_models_only_link_to_published_catalog_entries(self):
+        def oven():
+            return kitchen_scene()["rooms"][0]["slots"]["oven"]["models"][0]
+
+        option = oven()
+        self.assertIsNone(option["url"])
+        category = Category.objects.create(slug="kitchen", name="آشپزخانه")
+        item = Product.objects.create(slug=option["slug"], name=option["name"], category=category)
+        self.assertEqual(oven()["url"], item.get_absolute_url())
+        self.assertEqual(self.client.get(oven()["url"]).status_code, 200)
+        item.active = False
+        item.save()
+        self.assertIsNone(oven()["url"])
+
+    @override_settings(KITCHEN_MODE="showroom")
+    def test_studio_registry(self):
+        scene = kitchen_scene()
+        root = settings.BASE_DIR / "static" / "studio"
+        for key, slot in scene["studio"].items():
+            models = slot["models"]
+            self.assertEqual(len(models), len({m["id"] for m in models}))
+            for model in models:
+                thumb = model.get("thumbnail", f"previews/{model['id']}.jpg")
+                self.assertTrue((root / thumb).is_file(), thumb)
+                if model.get("asset"):
+                    self.assertTrue((root / model["asset"]).is_file())
+                if model.get("preview"):
+                    self.assertFalse(model.get("url"))
+                    self.assertFalse(model.get("slug"))
+                else:
+                    self.assertTrue(model["slug"])
+                if "base" in model:
+                    original = scene["rooms"][1]["slots"][key]["models"][model["base"]]
+                    self.assertEqual(model["slug"], original["slug"])
+
+    @override_settings(KITCHEN_MODE="showroom")
+    def test_showroom_assets(self):
+        kitchen, bath = kitchen_scene()["rooms"]
+        self.assertEqual(set(kitchen["slots"]), {"hob", "oven", "sink", "tap"})
+        self.assertEqual(set(bath["slots"]), {"vanity", "shower", "plate"})
+        for room in (kitchen, bath):
+            root = settings.BASE_DIR / "static" / "kitchens" / room["id"]
+            for size in ("large", "small"):
+                self.assertTrue((root / f"A-{size}.webp").is_file())
+            for key, slot in room["slots"].items():
+                for index, model in enumerate(slot["models"]):
+                    self.assertTrue(model["slug"] and model["description"])
+                    self.assertTrue((root / f"{key}{index}.webp").is_file())
+                    if index:
+                        self.assertTrue(slot["patch"] and (root / f"{key}.webp").is_file())
 
 
 @override_settings(KITCHEN_MODE="demo")

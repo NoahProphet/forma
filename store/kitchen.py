@@ -10,6 +10,7 @@ from django.http import Http404
 from django.templatetags.static import static
 from django.urls import reverse
 
+from .catalog import products
 from .models import Variant
 
 
@@ -20,6 +21,25 @@ def _recipe(scene_id):
 
 def kitchen_scene():
     mode = settings.KITCHEN_MODE
+    if mode == "showroom":
+        rooms = deepcopy(_recipe("showroom"))
+        models = [model for room in rooms for slot in room["slots"].values()
+                  for model in slot["models"]]
+        studio = deepcopy(_recipe("studio"))
+        bath = next(room for room in rooms if room["id"] == "rasht-bath")
+        for key, slot in studio.items():
+            for option in slot["models"]:
+                if "base" in option:
+                    option.update(bath["slots"][key]["models"][option["base"]])
+                if option.get("slug") and not option.get("preview"):
+                    models.append(option)
+        published = products().filter(is_demo=False, slug__in=[m["slug"] for m in models])
+        links = {item.slug: item.get_absolute_url() for item in published}
+        for model in models:
+            model["url"] = links.get(model["slug"])
+        for room in rooms:
+            room["assetRoot"] = static(f"kitchens/{room['id']}/")
+        return {"rooms": rooms, "studio": studio, "title": "شوروم تعاملی"}
     if mode not in ("demo", "catalog"):
         return None
     try:
